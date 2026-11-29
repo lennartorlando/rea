@@ -1156,6 +1156,11 @@ complete observation.
   (`default` or `caller`) and the bytes retained. A refusal names the observed
   file size, the effective budget and its source, and either the budget to
   select or, above 1 GiB, a deep analysis provider.
+  Record lists (`__objc_classlist`, `__objc_protolist`, category lists,
+  `__swift5_proto`, `__swift5_types` and `__swift5_types2`) are scanned only
+  as far as file bytes back them. A section header that declares more records
+  leaves its facet partial with the declared and backed counts; the work
+  follows the admitted input, whatever `max_records` is.
   `swift_decls` lists each `__swift5_types` and `__swift5_types2` nominal type
   descriptor, which survives stripping: `kind` (`class`, `struct`, `enum`, or
   `actor` from the class actor flag), the descriptor's own `name`, `module`,
@@ -1199,9 +1204,11 @@ complete observation.
   `max_records_reached` when the record budget may have skipped a listed
   class, `class_objects_unreadable` when a listed class object could not be
   read, `class_list_slots_unresolved` when a slot is bound to another image's
-  symbol or its fixups are unknown, and `class_roles_unknown` when a listed
+  symbol or its fixups are unknown, `class_roles_unknown` when a listed
   object's own class_ro_t and the path that first reached it disagree on
-  whether it is a metaclass; such a row has a null `is_meta_class`.
+  whether it is a metaclass (such a row has a null `is_meta_class`), and with
+  the declared and backed slot counts when the class list declares more slots
+  than its file bytes back.
   Class and protocol rows read from their image's own list carry
   `list_membership`: `established` when any slot resolves to the record in this
   image, `unresolved` when only slots whose fixups are unknown name it (its
@@ -1332,7 +1339,9 @@ slots and `decoded` the established non-meta classes. Its status is:
   `max_records_reached`, `class_objects_unreadable`,
   `class_list_slots_unresolved` (a class read only from such slots' stored
   words has `list_membership: "unresolved"`, is not listed here and is not
-  counted in `decoded`) and `class_roles_unknown`;
+  counted in `decoded`), `class_roles_unknown`, and the declared and
+  file-backed slot counts when the class list declares slots its file bytes
+  do not back;
 - `unsupported` when no reader can decode the image;
 - `unknown` when the list was not read for the analyzed image;
 - `not_applicable` for other formats.

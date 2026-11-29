@@ -33,7 +33,14 @@ it("propagates unexpected conformance reader failures", () => {
   const failure = new Error("conformance reader invariant failed");
   expect(() =>
     decodeSwiftDispatchFacets({
-      sections: [{ name: "__swift5_proto", address: 0x100n, size: 4 }],
+      sections: [
+        {
+          name: "__swift5_proto",
+          address: 0x100n,
+          size: 4,
+          fileBackedSize: 4,
+        },
+      ],
       segments: [],
       readers: {} as SwiftDispatchReaders,
       relative: () => {
@@ -199,7 +206,14 @@ it("preserves unsupported type-metadata tag reasons instead of reporting null", 
 it("preserves a required conformance pointer's unknown reason", () => {
   const result = objcSwiftMetadataSchema.parse({ db_save_result: null });
   const facts = decodeSwiftDispatchFacets({
-    sections: [{ name: "__swift5_proto", address: 0x100n, size: 4 }],
+    sections: [
+      {
+        name: "__swift5_proto",
+        address: 0x100n,
+        size: 4,
+        fileBackedSize: 4,
+      },
+    ],
     segments: [],
     readers: {
       u32: () => 0,
@@ -288,7 +302,13 @@ it("counts examined slots and reports an unresolved async slot", () => {
     truncated: false,
     objcListScanTruncated: false,
     objcClassListScanTruncated: false,
-    classList: { examined: 0, unread: 0, unresolved: 0, truncated: false },
+    classList: {
+      examined: 0,
+      unread: 0,
+      unresolved: 0,
+      truncated: false,
+      unbacked: [],
+    },
     fixups: {
       kind: "none",
       formats: [],
@@ -364,7 +384,14 @@ it("returns a located issue for an emitted unresolved witness slot", () => {
     admit: () => true,
   };
   const facts = decodeSwiftDispatchFacets({
-    sections: [{ name: "__swift5_proto", address: 0x100n, size: 4 }],
+    sections: [
+      {
+        name: "__swift5_proto",
+        address: 0x100n,
+        size: 4,
+        fileBackedSize: 4,
+      },
+    ],
     segments: [],
     readers: {
       u32: (address) => values.get(address) ?? 0,
@@ -406,7 +433,14 @@ it("decodes a retroactive static witness slot when flags include retroactive bit
     admit: () => true,
   };
   const facts = decodeSwiftDispatchFacets({
-    sections: [{ name: "__swift5_proto", address: 0x100n, size: 4 }],
+    sections: [
+      {
+        name: "__swift5_proto",
+        address: 0x100n,
+        size: 4,
+        fileBackedSize: 4,
+      },
+    ],
     segments: [
       {
         address: 0x900n,
@@ -466,7 +500,14 @@ it("retains partial coverage for retroactive conformance when conditional requir
     admit: () => true,
   };
   const facts = decodeSwiftDispatchFacets({
-    sections: [{ name: "__swift5_proto", address: 0x100n, size: 4 }],
+    sections: [
+      {
+        name: "__swift5_proto",
+        address: 0x100n,
+        size: 4,
+        fileBackedSize: 4,
+      },
+    ],
     segments: [],
     readers: {
       u32: (address) => values.get(address) ?? 0,
@@ -524,7 +565,13 @@ describe("Swift vtable coverage facts: unsupported pointer fixup coverage", () =
       truncated: false,
       objcListScanTruncated: false,
       objcClassListScanTruncated: false,
-      classList: { examined: 0, unread: 0, unresolved: 0, truncated: false },
+      classList: {
+        examined: 0,
+        unread: 0,
+        unresolved: 0,
+        truncated: false,
+        unbacked: [],
+      },
       fixups: {
         kind: "chained",
         formats: ["format-99"],

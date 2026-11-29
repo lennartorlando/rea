@@ -457,7 +457,7 @@ describe("Mach-O metadata span mapping", () => {
         expect.objectContaining({
           status: "partial",
           reason: expect.stringContaining(
-            "Unmapped or ambiguous metadata pointer",
+            "__objc_classlist at 0x1100 declares 1 records, but file bytes back only 0",
           ),
         }),
       ]),
