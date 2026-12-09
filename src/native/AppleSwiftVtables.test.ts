@@ -311,6 +311,7 @@ it("counts examined slots and reports an unresolved async slot", () => {
       truncated: false,
       unbacked: [],
     },
+    unreadOwners: [],
     fixups: {
       kind: "none",
       formats: [],
@@ -577,6 +578,7 @@ describe("Swift vtable coverage facts: unsupported pointer fixup coverage", () =
         truncated: false,
         unbacked: [],
       },
+      unreadOwners: [],
       fixups: {
         kind: "chained",
         formats: ["format-99"],
