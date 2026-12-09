@@ -38,6 +38,8 @@ export const pushDispatchCoverage = (input: {
   readonly classList: ObjcClassListScan;
   /** Objective-C owners whose decoding stopped part way. */
   readonly unreadOwners: readonly string[];
+  /** Class and protocol lists whose records are not all backed by file bytes. */
+  readonly unbackedOwnerLists: readonly string[];
   readonly fixups: PointerFixups;
   readonly declarations: FacetDecodeFacts;
   readonly vtables: FacetDecodeFacts;
@@ -54,6 +56,7 @@ export const pushDispatchCoverage = (input: {
     objcClassListScanTruncated,
     classList,
     unreadOwners,
+    unbackedOwnerLists,
     fixups,
     declarations,
     vtables,
@@ -143,7 +146,7 @@ export const pushDispatchCoverage = (input: {
   // An unbacked owner list, or an owner whose decoding stopped part way,
   // leaves relative pointers it holds unrecorded.
   const unvisitedPointerOwners = new Set([
-    ...classList.unbacked,
+    ...unbackedOwnerLists,
     ...unreadOwners.map((reason) => `relative_pointer_owner_unread: ${reason}`),
     ...[
       ...categoryIssues,
@@ -183,6 +186,8 @@ export const pushDispatchCoverage = (input: {
     status:
       truncated ||
       objcClassListScanTruncated ||
+      // Properties of classes in an unbacked class-list tail were not read.
+      classList.unbacked.length > 0 ||
       categoryFailures.length > 0 ||
       hasUnresolvedCategories ||
       categoryMethodReasons.length > 0
@@ -190,6 +195,7 @@ export const pushDispatchCoverage = (input: {
         : "complete",
     reason:
       [
+        ...classList.unbacked,
         ...categoryFailures,
         ...categoryMethodReasons,
         ...(truncated || objcClassListScanTruncated
