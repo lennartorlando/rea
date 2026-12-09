@@ -137,8 +137,22 @@ export const pushDispatchCoverage = (input: {
   }
   const hasUnresolvedRelativePointers =
     decodedRelativePointers < result.relative_pointers.length;
+  // An unbacked owner list leaves its records, and the relative pointers
+  // they hold, unvisited.
+  const unvisitedPointerOwners = new Set([
+    ...classList.unbacked,
+    ...[
+      ...categoryIssues,
+      ...swift.issues,
+      ...declarations.issues,
+      ...vtables.issues,
+    ]
+      .filter(({ code }) => code === "section_unbacked")
+      .map(formatIssue),
+  ]);
   const relativePointerReasons = [
     ...(truncated || objcClassListScanTruncated ? ["max_records_reached"] : []),
+    ...unvisitedPointerOwners,
     ...(hasUnresolvedRelativePointers
       ? ["relative_pointer_targets_unresolved"]
       : []),
