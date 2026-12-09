@@ -3659,6 +3659,7 @@ describe("Objective-C protocol class properties", () => {
             address: 0x1000n,
             size: 8,
             fileBackedSize: 8,
+            fileBackingConflict: null,
           },
         ],
         segments: [],
@@ -3695,6 +3696,7 @@ describe("Objective-C class-list slots", () => {
           address: 0x1000n,
           size: 8,
           fileBackedSize: 8,
+          fileBackingConflict: null,
         },
       ],
       segments: [],
@@ -4037,6 +4039,7 @@ describe("Objective-C class method owner index parity", () => {
         address: 0x20000n,
         size: classNames.length * 8,
         fileBackedSize: classNames.length * 8,
+        fileBackingConflict: null,
       },
     ];
     const classListSlot = (addr: bigint) =>
