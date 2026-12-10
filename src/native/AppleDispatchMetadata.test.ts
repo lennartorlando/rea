@@ -1521,7 +1521,7 @@ describe("Apple dispatch coverage ownership", () => {
     ).toMatchObject({
       status: "partial",
       reason: expect.stringContaining(
-        "relative_pointer_owner_unread: class at",
+        "relative_pointer_owner_unread: 0x100000180: Unmapped or ambiguous metadata pointer 0x100002000",
       ),
     });
   });
@@ -2762,7 +2762,7 @@ describe("Apple dispatch list scan budget", () => {
     ).toMatchObject({
       status: "partial",
       reason: expect.stringContaining(
-        "relative_pointer_owner_unread: protocol at 0x100000700: Truncated Objective-C protocol declaration",
+        "relative_pointer_owner_unread: Protocol 0x100000700: Truncated Objective-C protocol declaration",
       ),
     });
   });

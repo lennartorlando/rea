@@ -281,11 +281,8 @@ export const createObjcProtocolReader = (input: {
       memberships.decoded(address, protocolRecord);
     } catch (cause) {
       if (expectedAppleMetadataReadFailure(cause) === null) throw cause;
-      failures.push(
-        `Protocol 0x${address.toString(16)}: ${errorMessage(cause)}`,
-      );
       unreadOwners.push(
-        `protocol at 0x${address.toString(16)}: ${errorMessage(cause)}`,
+        `Protocol 0x${address.toString(16)}: ${errorMessage(cause)}`,
       );
     }
   }

@@ -544,8 +544,7 @@ export const decodeObjcDispatchFacets = (input: {
         readClass(read.pointer(address), true);
       } catch (cause) {
         if (expectedAppleMetadataReadFailure(cause) === null) throw cause;
-        failures.push(`Metaclass of ${name}: ${errorMessage(cause)}`);
-        unreadOwners.push(`metaclass of ${name}: ${errorMessage(cause)}`);
+        unreadOwners.push(`Metaclass of ${name}: ${errorMessage(cause)}`);
       }
     }
     return true;
@@ -606,8 +605,7 @@ export const decodeObjcDispatchFacets = (input: {
         // boundary it would break before appending the failure reason, and
         // with larger limits malformed classes would starve valid ones.
         classListEntriesUnread++;
-        failures.push(`${hex(field)}: ${errorMessage(cause)}`);
-        unreadOwners.push(`class at ${hex(field)}: ${errorMessage(cause)}`);
+        unreadOwners.push(`${hex(field)}: ${errorMessage(cause)}`);
       }
     }
   }

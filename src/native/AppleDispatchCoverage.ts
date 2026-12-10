@@ -127,6 +127,7 @@ export const pushDispatchCoverage = (input: {
   }
   const classReasons = [
     ...failures,
+    ...unreadOwners,
     ...classRecords,
     ...(truncated || objcListScanTruncated ? ["max_records_reached"] : []),
   ];
